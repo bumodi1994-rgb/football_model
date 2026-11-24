@@ -1,0 +1,13 @@
+﻿data_odds_auto.py
+data_ruscore_local.py
+probe_*.py
+explore_ruscore.py
+ruscore_page.html
+test_yandex.py
+yandexdriver-*
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+*.log
+logs/
