@@ -1,0 +1,44 @@
+{
+  "model": "HistGradientBoosting",
+  "train_size": 12801,
+  "test_size": 5009,
+  "train_end": "2023-12-31",
+  "accuracy": 0.48592533439808344,
+  "log_loss": 1.0189075348298688,
+  "f1_macro": 0.366008688623676,
+  "confusion": [
+    [
+      645,
+      25,
+      804
+    ],
+    [
+      355,
+      21,
+      981
+    ],
+    [
+      382,
+      28,
+      1768
+    ]
+  ],
+  "features": [
+    "h_form_pts",
+    "h_form_gf",
+    "h_form_ga",
+    "h_form_n",
+    "a_form_pts",
+    "a_form_gf",
+    "a_form_ga",
+    "a_form_n",
+    "h_rest_days",
+    "a_rest_days",
+    "h2h_win_home",
+    "h2h_draw",
+    "elo_home",
+    "elo_away",
+    "elo_diff",
+    "elo_exp_home"
+  ]
+}

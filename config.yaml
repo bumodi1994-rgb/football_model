@@ -1,0 +1,33 @@
+model:
+  half_life_days: 90
+  rho: -0.10
+  max_goals: 10
+  first_half_share: 0.45
+  cards_1h_share: 0.40
+  corners_1h_share: 0.47
+  offsides_1h_share: 0.50
+  fouls_1h_share: 0.48
+  bayes_k: 6.0
+
+elo:
+  k: 20
+  start: 1500
+  home_bonus: 65
+
+betting:
+  value_threshold: 1.2
+  min_value: 1.03
+  max_stake_pct: 0.02
+  bankroll: 10000
+
+data:
+  min_matches: 10
+  top_rating: 2
+  weak_rating: 4
+
+paths:
+  history: data/history.csv
+  ratings: data/ratings.csv
+  log: data/predictions.csv
+  state: data/model_state.json
+  odds: data/odds.csv

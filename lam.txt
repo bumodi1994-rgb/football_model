@@ -1,0 +1,44 @@
+﻿
+  model.py:315:        )
+  model.py:316:
+  model.py:317:        # Матрицы других рынков
+> model.py:318:        def lam_pair(stats, lh, la):
+  model.py:319:            l_h = stats.attack_home[home] * stats.defense_aw
+ay[away] * lh
+  model.py:320:            l_a = stats.attack_away[away] * stats.defense_ho
+me[home] * la
+  model.py:321:            return l_h, l_a
+  model.py:322:
+> model.py:323:        lam_cards = lam_pair(cs, L["home_yellow"], L["away_y
+ellow"])
+> model.py:324:        lam_corners = lam_pair(cns, L["home_corners"], L["aw
+ay_corners"])
+  model.py:325:        lam_offsides = lam_pair(ofs, L["home_offsides"], L["
+away_offsides"])
+  model.py:326:        lam_fouls = lam_pair(fs, L["home_fouls"], L["away_fo
+uls"])
+  model.py:327:
+  model.py:328:        big_max = 30
+> model.py:329:        mtx_cards = build_matrix(*lam_cards, big_max, mcfg["
+rho"], False)
+> model.py:330:        mtx_corners = build_matrix(*lam_corners, big_max, mc
+fg["rho"], False)
+  model.py:331:        mtx_offsides = build_matrix(*lam_offsides, big_max, 
+mcfg["rho"], False)
+  model.py:332:        mtx_fouls = build_matrix(*lam_fouls, big_max, mcfg["
+rho"], False)
+  model.py:333:
+  model.py:334:        return {
+  model.py:335:            "home": home,
+  model.py:337:            "elo_home": eh,
+  model.py:338:            "elo_away": ea,
+  model.py:339:            "lambda_goals": (lam_h, lam_a),
+> model.py:340:            "lambda_cards": lam_cards,
+> model.py:341:            "lambda_corners": lam_corners,
+  model.py:342:            "lambda_offsides": lam_offsides,
+  model.py:343:            "lambda_fouls": lam_fouls,
+  model.py:344:            "mtx_goals": mtx_goals,
+  model.py:345:            "mtx_cards": mtx_cards,
+  model.py:346:            "mtx_corners": mtx_corners,
+
+

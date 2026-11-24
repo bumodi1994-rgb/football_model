@@ -1,0 +1,194 @@
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-09-29 → докачиваю с 2026-09-30 по 2026-09-30
+2026-09-30: найдено футбольных завершённых   0, добавлено   0
+  ✓ Добавлено новых матчей: 0
+
+Переобучение модели...
+  ✓ Обучено на 6799 матчах
+  ✓ Команд: 876
+  ✓ Модель сохранена (последний матч: 2026-09-29)
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-09-29 → докачиваю с 2026-09-30 по 2026-09-30
+2026-09-30: найдено футбольных завершённых   0, добавлено   0
+  ✓ Добавлено новых матчей: 0
+
+Переобучение модели...
+  ✓ Обучено на 6797 матчах
+  ✓ Команд: 871
+  ✓ Модель сохранена (последний матч: 2026-09-29)
+'python' is not recognized as an internal or external command,
+operable program or batch file.
+'python' is not recognized as an internal or external command,
+operable program or batch file.
+Обновление data/history.csv с ruscore.ru...
+Уже свежие данные (последняя дата 2026-10-02) — нечего докачивать.
+  ✓ Добавлено новых матчей: 0
+
+Переобучение модели...
+  ✓ Обучено на 6806 матчах
+  ✓ Команд: 871
+  ✓ Модель сохранена (последний матч: 2026-10-02)
+date 2026-10-03: GET https://api-statistics.ruscore.ru/v1/events failed after 3 tries: HTTPSConnectionPool(host='api-statistics.ruscore.ru', port=443): Max retries exceeded with url: /v1/events?app_id=ruscore&api_key=yAUBmZp9XJgh3US6bN1GZKtAYsFRKET6&lang=ru&tz=Europe%2FMoscow&date=2026-10-03 (Caused by NameResolutionError("HTTPSConnection(host='api-statistics.ruscore.ru', port=443): Failed to resolve 'api-statistics.ruscore.ru' ([Errno 11001] getaddrinfo failed)"))
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-02 → докачиваю с 2026-10-03 по 2026-10-03
+  ✓ Добавлено новых матчей: 0
+
+Переобучение модели...
+  ✓ Обучено на 13972 матчах
+  ✓ Команд: 913
+  ✓ Модель сохранена (последний матч: 2026-10-02)
+2026-10-03 19:35:40,744 INFO soccer_epl: 20 матчей (осталось запросов: 496)
+2026-10-03 19:36:01,003 WARNING soccer_spain_la_liga: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+2026-10-03 19:36:04,705 INFO soccer_italy_serie_a: 20 матчей (осталось запросов: 495)
+2026-10-03 19:36:09,004 INFO soccer_germany_bundesliga: 18 матчей (осталось запросов: 494)
+2026-10-03 19:36:40,527 WARNING soccer_france_ligue_one: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+soccer_epl                     -> получено  20, добавлено   0
+soccer_italy_serie_a           -> получено  20, добавлено  20
+soccer_germany_bundesliga      -> получено  18, добавлено  18
+
+Итого добавлено в odds.csv: 38
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-02 → докачиваю с 2026-10-03 по 2026-10-03
+2026-10-03: найдено футбольных завершённых   2, добавлено   2
+  ✓ Добавлено новых матчей: 2
+
+Переобучение модели...
+  ✓ Обучено на 13974 матчах
+  ✓ Команд: 913
+  ✓ Модель сохранена (последний матч: 2026-10-03)
+2026-10-05 10:00:32,597 WARNING soccer_epl: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+2026-10-05 10:00:33,451 INFO soccer_spain_la_liga: 20 матчей (осталось запросов: 491)
+2026-10-05 10:01:00,775 WARNING soccer_italy_serie_a: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+2026-10-05 10:01:01,495 INFO soccer_germany_bundesliga: 18 матчей (осталось запросов: 490)
+2026-10-05 10:01:25,031 WARNING soccer_france_ligue_one: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+soccer_spain_la_liga           -> получено  20, добавлено   0
+soccer_germany_bundesliga      -> получено  18, добавлено   0
+
+Итого добавлено в odds.csv: 0
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-03 → докачиваю с 2026-10-04 по 2026-10-05
+2026-10-04: найдено футбольных завершённых  10, добавлено  10
+2026-10-05: найдено футбольных завершённых   0, добавлено   0
+  ✓ Добавлено новых матчей: 10
+
+Переобучение модели...
+  ✓ Обучено на 13984 матчах
+  ✓ Команд: 913
+  ✓ Модель сохранена (последний матч: 2026-10-04)
+2026-10-07 20:01:26,091 WARNING soccer_epl: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+2026-10-07 20:01:56,725 WARNING soccer_spain_la_liga: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+2026-10-07 20:01:57,855 INFO soccer_italy_serie_a: 20 матчей (осталось запросов: 487)
+2026-10-07 20:02:00,059 INFO soccer_germany_bundesliga: 18 матчей (осталось запросов: 486)
+2026-10-07 20:02:31,389 WARNING soccer_france_ligue_one: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+soccer_italy_serie_a           -> получено  20, добавлено   0
+soccer_germany_bundesliga      -> получено  18, добавлено   0
+
+Итого добавлено в odds.csv: 0
+date 2026-10-05: GET https://api-statistics.ruscore.ru/v1/events failed after 3 tries: HTTPSConnectionPool(host='api-statistics.ruscore.ru', port=443): Max retries exceeded with url: /v1/events?app_id=ruscore&api_key=yAUBmZp9XJgh3US6bN1GZKtAYsFRKET6&lang=ru&tz=Europe%2FMoscow&date=2026-10-05 (Caused by NameResolutionError("HTTPSConnection(host='api-statistics.ruscore.ru', port=443): Failed to resolve 'api-statistics.ruscore.ru' ([Errno 11001] getaddrinfo failed)"))
+date 2026-10-06: GET https://api-statistics.ruscore.ru/v1/events failed after 3 tries: HTTPSConnectionPool(host='api-statistics.ruscore.ru', port=443): Max retries exceeded with url: /v1/events?app_id=ruscore&api_key=yAUBmZp9XJgh3US6bN1GZKtAYsFRKET6&lang=ru&tz=Europe%2FMoscow&date=2026-10-06 (Caused by NameResolutionError("HTTPSConnection(host='api-statistics.ruscore.ru', port=443): Failed to resolve 'api-statistics.ruscore.ru' ([Errno 11001] getaddrinfo failed)"))
+date 2026-10-07: GET https://api-statistics.ruscore.ru/v1/events failed after 3 tries: HTTPSConnectionPool(host='api-statistics.ruscore.ru', port=443): Max retries exceeded with url: /v1/events?app_id=ruscore&api_key=yAUBmZp9XJgh3US6bN1GZKtAYsFRKET6&lang=ru&tz=Europe%2FMoscow&date=2026-10-07 (Caused by NameResolutionError("HTTPSConnection(host='api-statistics.ruscore.ru', port=443): Failed to resolve 'api-statistics.ruscore.ru' ([Errno 11001] getaddrinfo failed)"))
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-04 → докачиваю с 2026-10-05 по 2026-10-07
+  ✓ Добавлено новых матчей: 0
+
+Переобучение модели...
+  ✓ Обучено на 13984 матчах
+  ✓ Команд: 913
+  ✓ Модель сохранена (последний матч: 2026-10-04)
+2026-10-07 20:14:46,349 INFO soccer_epl: 20 матчей (осталось запросов: 485)
+2026-10-07 20:14:48,401 INFO soccer_spain_la_liga: 20 матчей (осталось запросов: 484)
+2026-10-07 20:15:19,645 WARNING soccer_italy_serie_a: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+2026-10-07 20:15:46,237 WARNING soccer_germany_bundesliga: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+2026-10-07 20:16:05,704 WARNING soccer_france_ligue_one: ('Connection aborted.', ConnectionResetError(10054, 'Удаленный хост принудительно разорвал существующее подключение', None, 10054, None))
+soccer_epl                     -> получено  20, добавлено   0
+soccer_spain_la_liga           -> получено  20, добавлено   0
+
+Итого добавлено в odds.csv: 0
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-06 → докачиваю с 2026-10-07 по 2026-10-07
+2026-10-07: найдено футбольных завершённых   0, добавлено   0
+  ✓ Добавлено новых матчей: 0
+
+Переобучение модели...
+  ✓ Обучено на 14003 матчах
+  ✓ Команд: 913
+  ✓ Модель сохранена (последний матч: 2026-10-06)
+2026-10-08 19:45:22,967 INFO soccer_epl: 20 матчей (осталось запросов: 483)
+2026-10-08 19:45:28,291 INFO soccer_spain_la_liga: 20 матчей (осталось запросов: 482)
+2026-10-08 19:45:31,669 INFO soccer_italy_serie_a: 20 матчей (осталось запросов: 481)
+2026-10-08 19:45:35,138 INFO soccer_germany_bundesliga: 18 матчей (осталось запросов: 480)
+2026-10-08 19:46:07,336 WARNING soccer_france_ligue_one: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+soccer_epl                     -> получено  20, добавлено   0
+soccer_spain_la_liga           -> получено  20, добавлено   0
+soccer_italy_serie_a           -> получено  20, добавлено   0
+soccer_germany_bundesliga      -> получено  18, добавлено   0
+
+Итого добавлено в odds.csv: 0
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-06 → докачиваю с 2026-10-07 по 2026-10-08
+2026-10-07: найдено футбольных завершённых   3, добавлено   3
+2026-10-08: найдено футбольных завершённых   6, добавлено   3
+  ✓ Добавлено новых матчей: 6
+
+Переобучение модели...
+  ✓ Обучено на 14009 матчах
+  ✓ Команд: 913
+  ✓ Модель сохранена (последний матч: 2026-10-08)
+2026-10-09 19:25:41,406 INFO soccer_epl: 20 матчей (осталось запросов: 479)
+2026-10-09 19:25:43,621 INFO soccer_spain_la_liga: 20 матчей (осталось запросов: 478)
+2026-10-09 19:25:46,765 INFO soccer_italy_serie_a: 20 матчей (осталось запросов: 477)
+2026-10-09 19:25:48,794 INFO soccer_germany_bundesliga: 18 матчей (осталось запросов: 476)
+2026-10-09 19:26:20,204 WARNING soccer_france_ligue_one: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+soccer_epl                     -> получено  20, добавлено   0
+soccer_spain_la_liga           -> получено  20, добавлено   0
+soccer_italy_serie_a           -> получено  20, добавлено   0
+soccer_germany_bundesliga      -> получено  18, добавлено   0
+
+Итого добавлено в odds.csv: 0
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-08 → докачиваю с 2026-10-09 по 2026-10-09
+2026-10-09: найдено футбольных завершённых   5, добавлено   5
+  ✓ Добавлено новых матчей: 5
+
+Переобучение модели...
+  ✓ Обучено на 14014 матчах
+  ✓ Команд: 913
+  ✓ Модель сохранена (последний матч: 2026-10-09)
+2026-10-30 19:41:55,020 WARNING soccer_epl: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+2026-10-30 19:41:58,384 INFO soccer_spain_la_liga: 20 матчей (осталось запросов: 475)
+2026-10-30 19:42:02,470 INFO soccer_italy_serie_a: 10 матчей (осталось запросов: 474)
+2026-10-30 19:42:33,870 WARNING soccer_germany_bundesliga: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+2026-10-30 19:43:04,319 WARNING soccer_france_ligue_one: HTTPSConnectionPool(host='api.the-odds-api.com', port=443): Read timed out. (read timeout=30)
+soccer_spain_la_liga           -> получено  20, добавлено  20
+soccer_italy_serie_a           -> получено  10, добавлено  10
+
+Итого добавлено в odds.csv: 30
+Обновление data/history.csv с ruscore.ru...
+Последняя дата в CSV: 2026-10-09 → докачиваю с 2026-10-10 по 2026-10-30
+2026-10-10: найдено футбольных завершённых  49, добавлено  49
+2026-10-11: найдено футбольных завершённых  42, добавлено  41
+2026-10-12: найдено футбольных завершённых  15, добавлено  14
+2026-10-13: найдено футбольных завершённых  21, добавлено  20
+2026-10-14: найдено футбольных завершённых  20, добавлено  20
+2026-10-15: найдено футбольных завершённых  38, добавлено  38
+2026-10-16: найдено футбольных завершённых   7, добавлено   7
+2026-10-17: найдено футбольных завершённых  39, добавлено  39
+2026-10-18: найдено футбольных завершённых  43, добавлено  40
+2026-10-19: найдено футбольных завершённых   9, добавлено   7
+2026-10-20: найдено футбольных завершённых  10, добавлено  10
+2026-10-21: найдено футбольных завершённых  10, добавлено  10
+2026-10-22: найдено футбольных завершённых  36, добавлено  36
+2026-10-23: найдено футбольных завершённых  10, добавлено  10
+2026-10-24: найдено футбольных завершённых  47, добавлено  47
+2026-10-25: найдено футбольных завершённых  47, добавлено  44
+2026-10-26: найдено футбольных завершённых  13, добавлено  13
+2026-10-27: найдено футбольных завершённых  15, добавлено  14
+2026-10-28: найдено футбольных завершённых  16, добавлено  16
+2026-10-29: найдено футбольных завершённых  12, добавлено   9
+2026-10-30: найдено футбольных завершённых   3, добавлено   2
+  ✓ Добавлено новых матчей: 486
+
+Переобучение модели...
+  ✓ Обучено на 16938 матчах
+  ✓ Команд: 916
+  ✓ Модель сохранена (последний матч: 2026-10-30)

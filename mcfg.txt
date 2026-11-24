@@ -1,0 +1,34 @@
+﻿
+> model.py:240:        mcfg = self.cfg["model"]
+  model.py:241:        ecfg = self.cfg["elo"]
+  model.py:242:        dcfg = self.cfg["data"]
+  model.py:243:
+> model.py:246:            df, mcfg["half_life_days"], ratings,
+  model.py:247:            dcfg["top_rating"], dcfg["weak_rating"]
+  model.py:248:        )
+  model.py:249:        self.league = league_averages(df, self.weights)
+> model.py:252:        k = mcfg["bayes_k"]
+  model.py:253:        L = self.league
+  model.py:254:
+  model.py:255:        self.goals_stats = build_market_stats(
+> model.py:291:        mcfg = self.cfg["model"]
+  model.py:292:        ecfg = self.cfg["elo"]
+  model.py:293:        L = self.league
+  model.py:294:
+> model.py:313:            lam_h, lam_a, mcfg["max_goals"], mcfg["rho"],
+  model.py:314:            use_dixon_coles=True
+  model.py:315:        )
+  model.py:316:
+> model.py:329:        mtx_cards = build_matrix(*lam_cards, big_max, mcfg["
+rho"], False)
+> model.py:330:        mtx_corners = build_matrix(*lam_corners, big_max, mc
+fg["rho"], False)
+> model.py:331:        mtx_offsides = build_matrix(*lam_offsides, big_max, 
+mcfg["rho"], False)
+> model.py:332:        mtx_fouls = build_matrix(*lam_fouls, big_max, mcfg["
+rho"], False)
+  model.py:333:
+  model.py:334:        return {
+  model.py:335:            "home": home,
+
+

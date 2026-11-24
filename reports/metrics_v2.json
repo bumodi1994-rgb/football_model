@@ -1,0 +1,46 @@
+{
+  "model": "HistGradientBoosting+balanced",
+  "train_size": 12801,
+  "test_size": 5009,
+  "accuracy_no_threshold": 0.4571770812537433,
+  "f1_no_threshold": 0.4449301884582691,
+  "best_draw_threshold": 0.3799999999999999,
+  "accuracy_best": 0.4457975643841086,
+  "f1_best": 0.44517796549666794,
+  "log_loss": 1.0322572685360825,
+  "confusion_best": [
+    [
+      659,
+      562,
+      253
+    ],
+    [
+      355,
+      646,
+      356
+    ],
+    [
+      375,
+      875,
+      928
+    ]
+  ],
+  "features": [
+    "h_form_pts",
+    "h_form_gf",
+    "h_form_ga",
+    "h_form_n",
+    "a_form_pts",
+    "a_form_gf",
+    "a_form_ga",
+    "a_form_n",
+    "h_rest_days",
+    "a_rest_days",
+    "h2h_win_home",
+    "h2h_draw",
+    "elo_home",
+    "elo_away",
+    "elo_diff",
+    "elo_exp_home"
+  ]
+}
