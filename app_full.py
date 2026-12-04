@@ -54,6 +54,7 @@ def show_market(m, lines, lam_pair, title):
 def main():
     st.title("⚽ Football Model Pro")
     cfg, model, df = load_model()
+    st.caption(f"Данные до {df['date'].max().date()}")
 
     mode = st.radio("Режим", ["Прогноз матча", "Скан матчей"], horizontal=True)
     st.divider()
