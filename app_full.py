@@ -54,7 +54,9 @@ def main():
     st.divider()
 
     if mode == "Прогноз матча":
-        teams = sorted(set(df["home"]) | set(df["away"]))
+        df = df.loc[:, ~df.columns.duplicated()]
+        df = df.dropna(subset=["home", "away"])
+        teams = sorted(list(set(df["home"].astype(str).str.strip()) | set(df["away"].astype(str).str.strip())))
         c1, c2 = st.columns(2)
         with c1:
             hi = teams.index("Манчестер Сити") if "Манчестер Сити" in teams else 0
