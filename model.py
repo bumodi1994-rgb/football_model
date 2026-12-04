@@ -1,4 +1,4 @@
-"""Ядро модели: Elo, веса, статистика, вероятности."""
+﻿"""РЇРґСЂРѕ РјРѕРґРµР»Рё: Elo, РІРµСЃР°, СЃС‚Р°С‚РёСЃС‚РёРєР°, РІРµСЂРѕСЏС‚РЅРѕСЃС‚Рё."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import pandas as pd
 
 def compute_elo(df: pd.DataFrame, k: float, start: float,
                 home_bonus: float) -> dict[str, float]:
-    """Считает Elo-рейтинг после каждого матча, возвращает финальные."""
+    """РЎС‡РёС‚Р°РµС‚ Elo-СЂРµР№С‚РёРЅРі РїРѕСЃР»Рµ РєР°Р¶РґРѕРіРѕ РјР°С‚С‡Р°, РІРѕР·РІСЂР°С‰Р°РµС‚ С„РёРЅР°Р»СЊРЅС‹Рµ."""
     elo: dict[str, float] = {}
 
     def get(t: str) -> float:
@@ -44,7 +44,7 @@ def compute_elo(df: pd.DataFrame, k: float, start: float,
 
 def elo_history(df: pd.DataFrame, k: float, start: float,
                 home_bonus: float) -> pd.DataFrame:
-    """Возвращает DataFrame с Elo команд перед каждым матчем."""
+    """Р’РѕР·РІСЂР°С‰Р°РµС‚ DataFrame СЃ Elo РєРѕРјР°РЅРґ РїРµСЂРµРґ РєР°Р¶РґС‹Рј РјР°С‚С‡РµРј."""
     elo: dict[str, float] = {}
     rows = []
 
@@ -82,14 +82,14 @@ def elo_history(df: pd.DataFrame, k: float, start: float,
 
 
 # =========================================================
-# Веса матчей
+# Р’РµСЃР° РјР°С‚С‡РµР№
 # =========================================================
 
 def compute_weights(df: pd.DataFrame, half_life: float,
                     ratings: Optional[dict[str, int]] = None,
                     top_rating: int = 2,
                     weak_rating: int = 4) -> pd.Series:
-    """Вес = свежесть × сила соперника."""
+    """Р’РµСЃ = СЃРІРµР¶РµСЃС‚СЊ Г— СЃРёР»Р° СЃРѕРїРµСЂРЅРёРєР°."""
     today = pd.Timestamp.today()
     days = (today - df["date"]).dt.days.clip(lower=0)
     freshness = 0.5 ** (days / half_life)
@@ -113,7 +113,7 @@ def compute_weights(df: pd.DataFrame, half_life: float,
 
 
 # =========================================================
-# Средние по лиге
+# РЎСЂРµРґРЅРёРµ РїРѕ Р»РёРіРµ
 # =========================================================
 
 def league_averages(df: pd.DataFrame, weights: pd.Series) -> dict[str, float]:
@@ -146,12 +146,12 @@ def league_averages(df: pd.DataFrame, weights: pd.Series) -> dict[str, float]:
 
 
 # =========================================================
-# Статистика команд
+# РЎС‚Р°С‚РёСЃС‚РёРєР° РєРѕРјР°РЅРґ
 # =========================================================
 
 @dataclass
 class MarketStats:
-    """Коэффициенты атаки/обороны для одного рынка."""
+    """РљРѕСЌС„С„РёС†РёРµРЅС‚С‹ Р°С‚Р°РєРё/РѕР±РѕСЂРѕРЅС‹ РґР»СЏ РѕРґРЅРѕРіРѕ СЂС‹РЅРєР°."""
     attack_home: dict[str, float] = field(default_factory=dict)
     attack_away: dict[str, float] = field(default_factory=dict)
     defense_home: dict[str, float] = field(default_factory=dict)
@@ -178,7 +178,7 @@ def _attack_defense(df: pd.DataFrame, weights: pd.Series,
     mask_h = (df["home"] == team).values
     mask_a = (df["away"] == team).values
 
-    # Для вторичных рынков (не голы) игнорируем матчи без данных
+    # Р”Р»СЏ РІС‚РѕСЂРёС‡РЅС‹С… СЂС‹РЅРєРѕРІ (РЅРµ РіРѕР»С‹) РёРіРЅРѕСЂРёСЂСѓРµРј РјР°С‚С‡Рё Р±РµР· РґР°РЅРЅС‹С…
     is_secondary = "goal" not in home_col
     if is_secondary:
         mask_h = mask_h & (df[home_col].values > 0)
@@ -219,8 +219,8 @@ def build_market_stats(df: pd.DataFrame, weights: pd.Series,
                        home_col: str, away_col: str,
                        league_home: float, league_away: float,
                        bayes_k: float) -> MarketStats:
-    """Строит статистику для одного рынка (голы, ЖК, углы, ...)."""
-    teams = sorted(set(df["home"]).union(df["away"]))
+    """РЎС‚СЂРѕРёС‚ СЃС‚Р°С‚РёСЃС‚РёРєСѓ РґР»СЏ РѕРґРЅРѕРіРѕ СЂС‹РЅРєР° (РіРѕР»С‹, Р–Рљ, СѓРіР»С‹, ...)."""
+    teams = sorted(set(df["home"].astype(str).str.strip()).union(df["away"].astype(str).str.strip()))
     ms = MarketStats()
 
     for t in teams:
@@ -238,11 +238,11 @@ def build_market_stats(df: pd.DataFrame, weights: pd.Series,
 
 
 # =========================================================
-# Модель
+# РњРѕРґРµР»СЊ
 # =========================================================
 
 class FootballModel:
-    """Полная модель футбольных вероятностей."""
+    """РџРѕР»РЅР°СЏ РјРѕРґРµР»СЊ С„СѓС‚Р±РѕР»СЊРЅС‹С… РІРµСЂРѕСЏС‚РЅРѕСЃС‚РµР№."""
 
     def __init__(self, cfg: dict):
         self.cfg = cfg
@@ -251,7 +251,7 @@ class FootballModel:
         self.league: dict[str, float] = {}
         self.elo: dict[str, float] = {}
 
-        # статистика по рынкам
+        # СЃС‚Р°С‚РёСЃС‚РёРєР° РїРѕ СЂС‹РЅРєР°Рј
         self.goals_stats: Optional[MarketStats] = None
         self.cards_stats: Optional[MarketStats] = None
         self.corners_stats: Optional[MarketStats] = None
@@ -261,7 +261,7 @@ class FootballModel:
     def fit(self, df: pd.DataFrame, ratings: Optional[dict[str, int]] = None,
             verbose: bool = True):
         if df.empty:
-            raise ValueError("Пустая история матчей")
+            raise ValueError("РџСѓСЃС‚Р°СЏ РёСЃС‚РѕСЂРёСЏ РјР°С‚С‡РµР№")
 
         mcfg = self.cfg["model"]
         ecfg = self.cfg["elo"]
@@ -300,19 +300,19 @@ class FootballModel:
         )
 
         if verbose:
-            print(f"  ✓ Обучено на {len(df)} матчах")
-            print(f"  ✓ Команд: {len(self.goals_stats.n)}")
+            print(f"  вњ“ РћР±СѓС‡РµРЅРѕ РЅР° {len(df)} РјР°С‚С‡Р°С…")
+            print(f"  вњ“ РљРѕРјР°РЅРґ: {len(self.goals_stats.n)}")
 
-    # -------------------- Прогноз --------------------
+    # -------------------- РџСЂРѕРіРЅРѕР· --------------------
 
     def predict(self, home: str, away: str) -> dict:
-        """Полный прогноз на матч."""
+        """РџРѕР»РЅС‹Р№ РїСЂРѕРіРЅРѕР· РЅР° РјР°С‚С‡."""
         from markets import build_matrix, market_from_matrix
 
         if home not in self.goals_stats.attack_home:
-            raise ValueError(f"Команда не найдена: {home}")
+            raise ValueError(f"РљРѕРјР°РЅРґР° РЅРµ РЅР°Р№РґРµРЅР°: {home}")
         if away not in self.goals_stats.attack_home:
-            raise ValueError(f"Команда не найдена: {away}")
+            raise ValueError(f"РљРѕРјР°РЅРґР° РЅРµ РЅР°Р№РґРµРЅР°: {away}")
 
         mcfg = self.cfg["model"]
         ecfg = self.cfg["elo"]
@@ -329,7 +329,7 @@ class FootballModel:
         ea = self.elo.get(away, ecfg["start"])
         elo_mult = float(np.clip(1 + (eh - ea) / 1000, 0.85, 1.15))
 
-        # λ голов
+        # О» РіРѕР»РѕРІ
         lam_h = gs.attack_home[home] * gs.defense_away[away] * L["home_goals"]
         lam_a = gs.attack_away[away] * gs.defense_home[home] * L["away_goals"]
         lam_h *= elo_mult
@@ -340,7 +340,7 @@ class FootballModel:
             use_dixon_coles=True
         )
 
-        # Матрицы других рынков
+        # РњР°С‚СЂРёС†С‹ РґСЂСѓРіРёС… СЂС‹РЅРєРѕРІ
         def lam_pair(stats, lh, la):
             l_h = stats.attack_home[home] * stats.defense_away[away] * lh
             l_a = stats.attack_away[away] * stats.defense_home[home] * la
