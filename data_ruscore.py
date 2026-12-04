@@ -72,8 +72,8 @@ class Match:
     def to_row(self) -> dict:
         return {
             "date": self.date_iso,
-            "home": self.home,
-            "away": self.away,
+            "home_team": self.home,
+            "away_team": self.away,
             "home_goals": "" if self.home_goals is None else self.home_goals,
             "away_goals": "" if self.away_goals is None else self.away_goals,
             "league": self.league,
