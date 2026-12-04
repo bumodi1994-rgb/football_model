@@ -216,26 +216,26 @@ def _attack_defense(df: pd.DataFrame, weights: pd.Series,
 
 
 def build_market_stats(df: pd.DataFrame, weights: pd.Series,
-    df = df.loc[:, ~df.columns.duplicated()]
-                       home_col: str, away_col: str,
-                       league_home: float, league_away: float,
-                       bayes_k: float) -> MarketStats:
-    """РЎС‚СЂРѕРёС‚ СЃС‚Р°С‚РёСЃС‚РёРєСѓ РґР»СЏ РѕРґРЅРѕРіРѕ СЂС‹РЅРєР° (РіРѕР»С‹, Р–Рљ, СѓРіР»С‹, ...)."""
-    teams = sorted(list(set([str(x).strip() for x in df["home"]] + [str(x).strip() for x in df["away"]])))
-    ms = MarketStats()
+                           home_col: str, away_col: str,
+                           league_home: float, league_away: float,
+                           bayes_k: float) -> MarketStats:
+        """Строит статистику для одного рынка (голы, ЖК, углы, ...)."""
+        df = df.loc[:, ~df.columns.duplicated()]
+        teams = sorted(list(set([str(x).strip() for x in df["home"]] + [str(x).strip() for x in df["away"]])))
+        ms = MarketStats()
 
-    for t in teams:
-        ah, aa, dh, da, n = _attack_defense(
-            df, weights, t, home_col, away_col,
-            league_home, league_away, bayes_k
-        )
-        ms.attack_home[t] = ah
-        ms.attack_away[t] = aa
-        ms.defense_home[t] = dh
-        ms.defense_away[t] = da
-        ms.n[t] = n
+        for t in teams:
+            ah, aa, dh, da, n = _attack_defense(
+                df, weights, t, home_col, away_col,
+                league_home, league_away, bayes_k
+            )
+            ms.attack_home[t] = ah
+            ms.attack_away[t] = aa
+            ms.defense_home[t] = dh
+            ms.defense_away[t] = da
+            ms.n[t] = n
 
-    return ms
+        return ms
 
 
 # =========================================================
