@@ -216,11 +216,12 @@ def _attack_defense(df: pd.DataFrame, weights: pd.Series,
 
 
 def build_market_stats(df: pd.DataFrame, weights: pd.Series,
+    df = df.loc[:, ~df.columns.duplicated()]
                        home_col: str, away_col: str,
                        league_home: float, league_away: float,
                        bayes_k: float) -> MarketStats:
     """РЎС‚СЂРѕРёС‚ СЃС‚Р°С‚РёСЃС‚РёРєСѓ РґР»СЏ РѕРґРЅРѕРіРѕ СЂС‹РЅРєР° (РіРѕР»С‹, Р–Рљ, СѓРіР»С‹, ...)."""
-    teams = sorted(set(df["home"].astype(str).str.strip()).union(df["away"].astype(str).str.strip()))
+    teams = sorted(list(set([str(x).strip() for x in df["home"]] + [str(x).strip() for x in df["away"]])))
     ms = MarketStats()
 
     for t in teams:
